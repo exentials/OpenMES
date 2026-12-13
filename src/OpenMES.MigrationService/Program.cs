@@ -44,8 +44,6 @@ if (dbProvider == "Pgsql")
 }
 else if (dbProvider == "SqlServer")
 {
-	var cs = builder.Configuration.GetConnectionString("openmes-db");
-
 	builder.Services.AddDbContext<OpenMESIdentityDbContext>(options =>
 	{
 		options.UseSqlServer(
