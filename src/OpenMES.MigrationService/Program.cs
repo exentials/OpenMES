@@ -19,7 +19,7 @@ builder.Services.AddOpenTelemetry()
 	.WithTracing(tracing => tracing.AddSource(IdentityMigrationWorker.ActivitySourceName))
 	.WithTracing(tracing => tracing.AddSource(MesMigrationWorker.ActivitySourceName));
 
-var dbProvider = builder.Configuration.GetValue("DbProvider", "Pgsql");
+var dbProvider = builder.Configuration.GetValue("DbProvider", "SqlServer");
 
 if (dbProvider == "Pgsql")
 {
@@ -44,8 +44,6 @@ if (dbProvider == "Pgsql")
 }
 else if (dbProvider == "SqlServer")
 {
-	var cs = builder.Configuration.GetConnectionString("openmes-db");
-
 	builder.Services.AddDbContext<OpenMESIdentityDbContext>(options =>
 	{
 		options.UseSqlServer(

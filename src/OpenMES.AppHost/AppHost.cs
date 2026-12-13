@@ -1,7 +1,7 @@
 
 using Scalar.Aspire;
 
-string DB_PROVIDER = "Pgsql";   // This is just a placeholder, you can set it to "Pgsql" or "SqlServer" based on your requirements.
+const string DB_PROVIDER = "SqlServer"; // Default provider for local development and deployment.
 
 string DB_PROVIDER_ENV = "DbProvider";
 string DB_DATA_VOLUME = "openmes-data";

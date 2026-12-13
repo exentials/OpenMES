@@ -14,7 +14,7 @@ OpenMES connects operators, supervisors, and administrators through two Blazor a
 - **WebClient**: operator terminal for real-time declarations on the shop floor
 - **WebApi**: secure REST API for all business operations
 
-The solution is orchestrated with **.NET Aspire** and supports both **SQL Server** and **PostgreSQL**.
+The solution is orchestrated with **.NET Aspire** and supports both **SQL Server** and **PostgreSQL**. **SQL Server is the default provider** in this repository branch; PostgreSQL remains available as an alternative.
 
 ---
 
@@ -78,4 +78,4 @@ tools/                        Repository automation and maintenance scripts
 dotnet run --project src/OpenMES.AppHost
 ```
 
-Then open the Aspire dashboard and start using the platform.
+The AppHost starts a SQL Server container by default and exposes it on host port `14333`. Aspire supplies the database connection strings to the API and migration worker. The migration worker creates the application and Identity schemas on first startup.\n\nTo switch back to PostgreSQL, change `DB_PROVIDER` in `src/OpenMES.AppHost/AppHost.cs` to `Pgsql`; also set `DbProvider` to `Pgsql` in the WebAPI and MigrationService appsettings when running those services outside Aspire.\n\nThen open the Aspire dashboard and start using the platform.

@@ -24,7 +24,6 @@ internal class IdentityMigrationWorker(
 			using var scope = serviceProvider.CreateScope();
 			var dbContext = scope.ServiceProvider.GetRequiredService<OpenMESIdentityDbContext>();
 
-			await dbContext.Database.EnsureDeletedAsync(cancellationToken);
 
 			await MigrateIdentityAsync(dbContext, cancellationToken);
 			await SeedIdentityAsync(dbContext, cancellationToken);
@@ -45,7 +44,6 @@ internal class IdentityMigrationWorker(
 
 	private static async Task MigrateIdentityAsync(OpenMESIdentityDbContext dbContext, CancellationToken cancellationToken)
 	{
-		await dbContext.Database.EnsureDeletedAsync(cancellationToken);
 		var strategy = dbContext.Database.CreateExecutionStrategy();
 		await strategy.ExecuteAsync(async () =>
 		{

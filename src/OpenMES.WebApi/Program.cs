@@ -25,7 +25,7 @@ builder.Services.AddProblemDetails(pb =>
 });
 
 // ── Database ───────────────────────────────────────────────────────────────
-var dbProvider = builder.Configuration.GetValue("DbProvider", "Pgsql");
+var dbProvider = builder.Configuration.GetValue("DbProvider", "SqlServer");
 if (dbProvider == "Pgsql")
 {
     builder.AddNpgsqlDbContext<OpenMESIdentityDbContext>("openmes-identity-db");
