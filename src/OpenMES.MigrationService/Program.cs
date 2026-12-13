@@ -19,7 +19,7 @@ builder.Services.AddOpenTelemetry()
 	.WithTracing(tracing => tracing.AddSource(IdentityMigrationWorker.ActivitySourceName))
 	.WithTracing(tracing => tracing.AddSource(MesMigrationWorker.ActivitySourceName));
 
-var dbProvider = builder.Configuration.GetValue("DbProvider", "Pgsql");
+var dbProvider = builder.Configuration.GetValue("DbProvider", "SqlServer");
 
 if (dbProvider == "Pgsql")
 {
