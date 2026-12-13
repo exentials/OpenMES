@@ -25,12 +25,9 @@ internal class MesMigrationWorker(
 			using var scope = serviceProvider.CreateScope();
 			var dbContext = scope.ServiceProvider.GetRequiredService<OpenMESDbContext>();
 
-			await dbContext.Database.EnsureDeletedAsync(cancellationToken);
-			//await dbContext.Database.EnsureCreatedAsync(cancellationToken);
 
 			await MigrateDataAsync(dbContext, cancellationToken);
 
-			//await MesDataSeeding.SeedDataAsync(dbContext, cancellationToken);
 		}
 		catch (OperationCanceledException ex)
 		{
